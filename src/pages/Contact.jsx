@@ -22,9 +22,9 @@ const Contact = () => {
                     transition={{ delay: 0.4, duration: 0.8 }}
                 >
                     <div className="minimal-card" style={{ borderBottom: 'none' }}>
-                        <h2 className="section-title">Communicate</h2>
+                        <h2 className="section-title">Get In Touch</h2>
                         <p className="body-text" style={{ marginBottom: '3rem' }}>
-                            Initiate a secure connection to my personal mainframe. I am currently open for collaborative research and developmental roles within the Grid.
+                            Open to Data Analyst and Business Intelligence roles, analytics collaborations, and data reporting projects. Reach out directly below.
                         </p>
 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -32,7 +32,7 @@ const Contact = () => {
                             <a href="mailto:subashsk11831@gmail.com" className="minimal-card contact-item">
                                 <Mail size={28} color="#ffffff" style={{ flexShrink: 0 }} />
                                 <div style={{ overflow: 'hidden' }}>
-                                    <strong style={{ display: 'block', color: '#fff', fontFamily: 'var(--font-display)', fontSize: '0.9rem', letterSpacing: '4px', marginBottom: '0.6rem' }}>E-MAIL PROTOCOL</strong>
+                                    <strong style={{ display: 'block', color: '#fff', fontFamily: 'var(--font-display)', fontSize: '0.9rem', letterSpacing: '4px', marginBottom: '0.6rem' }}>EMAIL</strong>
                                     <span className="body-text" style={{ fontSize: '1.4rem', color: '#fff', wordBreak: 'break-all' }}>subashsk11831@gmail.com</span>
                                 </div>
                             </a>

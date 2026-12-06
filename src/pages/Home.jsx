@@ -22,7 +22,7 @@ const Home = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6, duration: 0.8 }}
         >
-          AI & Data Science Specialist
+          Aspiring Data Analyst
         </motion.h2>
 
         <motion.p
@@ -31,7 +31,7 @@ const Home = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.8 }}
         >
-          Based in India at Genplus Innovations Private Limited. Architecting sophisticated, data-driven systems leveraging Artificial Intelligence and Data Science to solve complex computational challenges.
+          Based in India. Turning raw operational and customer datasets into clear, actionable business insights using SQL, Python, Excel, Power BI, and Tableau.
         </motion.p>
 
         <motion.div
@@ -41,13 +41,13 @@ const Home = () => {
           transition={{ delay: 1, duration: 0.8 }}
         >
           <a href="https://github.com/SubashSK777" target="_blank" rel="noreferrer" className="minimal-button">
-            Github
+            GitHub
           </a>
-          <a href="https://www.linkedin.com/in/subashsk777/?trk=people-guest_people_search-card&originalSubdomain=in" target="_blank" rel="noreferrer" className="minimal-button">
+          <a href="https://www.linkedin.com/in/subashsk777/" target="_blank" rel="noreferrer" className="minimal-button">
             LinkedIn
           </a>
-          <Link to="/about" className="minimal-button">
-            About Me
+          <Link to="/projects" className="minimal-button">
+            Projects
           </Link>
         </motion.div>
       </div>
