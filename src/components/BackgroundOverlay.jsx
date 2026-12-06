@@ -23,13 +23,13 @@ const BackgroundOverlay = () => {
     renderer.setClearColor(0x000000, 1);
     mount.appendChild(renderer.domElement);
 
-    const width = window.innerWidth;
-    const height = window.innerHeight;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
 
     // =========================
     // ✨ LUMINOUS SHADER-LIKE STARS
     // =========================
-    const COUNT = 2500; 
+    const COUNT = 2500;
     const positions = new Float32Array(COUNT * 3);
     const colors = new Float32Array(COUNT * 3);
 
@@ -44,10 +44,11 @@ const BackgroundOverlay = () => {
         y,
         brightness: 0.4 + Math.random() * 0.6,
         blinkOffset: Math.random() * Math.PI * 2,
-        blinkSpeed: 0.008 + Math.random() * 0.015,
+        blinkSpeed: 0.4 + Math.random() * 0.8,
         depth: Math.random() * 0.5 + 0.5,
         pulse: Math.random() > 0.85,
-        travelSpeed: 1.0 + Math.random() * 2.5,
+        travelSpeed: 6 + Math.random() * 12,
+        fadeIn: 1,
       });
 
       positions[i * 3] = x;
@@ -100,46 +101,65 @@ const BackgroundOverlay = () => {
     let mouse = { x: 0, y: 0 };
     let target = { x: 0, y: 0 };
 
-    window.addEventListener('mousemove', (e) => {
+    const handleMouseMove = (e) => {
       target.x = (e.clientX - width / 2) * 0.025;
       target.y = -(e.clientY - height / 2) * 0.025;
-    });
+    };
 
-    window.addEventListener('resize', () => {
-      renderer.setSize(window.innerWidth, window.innerHeight);
+    const handleResize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      camera.left = width / -2;
+      camera.right = width / 2;
+      camera.top = height / 2;
+      camera.bottom = height / -2;
+      camera.updateProjectionMatrix();
+      renderer.setSize(width, height);
       material.size = getStarSize();
-    });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('resize', handleResize);
 
     // =========================
     // ANIMATION
     // =========================
     let time = 0;
+    let lastTime = performance.now();
     let animationFrameId;
 
-    const animate = () => {
-      time += 0.008;
+    const animate = (now = performance.now()) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+      time += dt;
 
-      mouse.x += (target.x - mouse.x) * 0.05;
-      mouse.y += (target.y - mouse.y) * 0.05;
+      const mouseLerp = 1 - Math.exp(-2.8 * dt);
+      mouse.x += (target.x - mouse.x) * mouseLerp;
+      mouse.y += (target.y - mouse.y) * mouseLerp;
 
       const pos = geometry.attributes.position;
       const col = geometry.attributes.color;
+      const boundX = width / 2 + 650;
+      const boundY = height / 2 + 650;
 
       for (let i = 0; i < COUNT; i++) {
         const p = particles[i];
 
-        // Trajectory
+        // Slow, smooth radial drift
         const dx = p.x;
         const dy = p.y;
         const dist = Math.sqrt(dx * dx + dy * dy) || 1;
-        
-        const speedFactor = (dist / 220) + 0.3;
-        p.x += (dx / dist) * p.travelSpeed * speedFactor;
-        p.y += (dy / dist) * p.travelSpeed * speedFactor;
 
-        if (Math.abs(p.x) > width / 2 + 700 || Math.abs(p.y) > height / 2 + 700) {
-          p.x = (Math.random() - 0.5) * (width + 300);
-          p.y = (Math.random() - 0.5) * (height + 300);
+        const speedFactor = (dist / 950) + 0.35;
+        p.x += (dx / dist) * p.travelSpeed * speedFactor * dt;
+        p.y += (dy / dist) * p.travelSpeed * speedFactor * dt;
+
+        if (Math.abs(p.x) > boundX || Math.abs(p.y) > boundY) {
+          p.x = (Math.random() - 0.5) * (width + 250);
+          p.y = (Math.random() - 0.5) * (height + 250);
+          p.fadeIn = 0;
+        } else if (p.fadeIn < 1) {
+          p.fadeIn = Math.min(1, p.fadeIn + dt * 0.65);
         }
 
         const fx = p.x + mouse.x * p.depth;
@@ -147,11 +167,17 @@ const BackgroundOverlay = () => {
 
         pos.setXYZ(i, fx, fy, 0);
 
-        // ✨ TWINKLE
-        const twinkle = Math.sin(time * p.blinkSpeed + p.blinkOffset);
-        let intensity = p.pulse 
-          ? p.brightness * (0.2 + twinkle * 0.8)
-          : p.brightness * (0.4 + twinkle * 0.6);
+        // Smooth twinkle + edge/spawn fade
+        const twinkle = 0.5 + 0.5 * Math.sin(time * p.blinkSpeed + p.blinkOffset);
+        const edgeFade = Math.min(
+          1,
+          (boundX - Math.abs(p.x)) / 180,
+          (boundY - Math.abs(p.y)) / 180
+        );
+        const baseIntensity = p.pulse
+          ? p.brightness * (0.3 + twinkle * 0.7)
+          : p.brightness * (0.55 + twinkle * 0.45);
+        const intensity = Math.max(0, baseIntensity * p.fadeIn * edgeFade);
 
         col.setXYZ(i, intensity, intensity, intensity);
       }
@@ -163,11 +189,15 @@ const BackgroundOverlay = () => {
       animationFrameId = requestAnimationFrame(animate);
     };
 
-    animate();
+    animationFrameId = requestAnimationFrame(animate);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('resize', handleResize);
       mount.removeChild(renderer.domElement);
+      geometry.dispose();
+      material.dispose();
       renderer.dispose();
     };
   }, []);
