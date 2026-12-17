@@ -9,6 +9,7 @@ const analyticsProjects = [
         name: 'End-to-End Sales Dashboard & SQL Analysis',
         html_url: 'https://github.com/SubashSK777/End-to-End-Sales-Dashboard-and-SQL-Analysis',
         app_url: 'https://end-to-end-sales-dashboard-and-sql-analysis.streamlit.app/',
+        cta_label: 'LIVE DASHBOARD',
         description: 'Analyzed 9,994 US retail orders via an automated CSV-to-SQLite pipeline and SQL window functions (RANK, PARTITION BY, SUM OVER). Identified Technology (17.4% margin) vs. Tables (negative profit), Q4 seasonality, and a projected 15.2% profit lift by capping discounts at 20%.',
         language: 'SQL (SQLite) · Python · Pandas · Streamlit · Plotly'
     },
@@ -18,6 +19,7 @@ const analyticsProjects = [
         name: 'Customer Churn & Retention Analysis',
         html_url: 'https://github.com/SubashSK777/Customer-Churn-Prediction',
         app_url: 'https://customer-churn-prediction-jfyyu7dbjpbmmfpihy6red.streamlit.app/',
+        cta_label: 'LIVE DASHBOARD',
         description: 'Audited and cleaned 7,043 telecom customer records and segmented churn drivers across contract types, tenure cohorts, and monthly billing tiers. Uncovered ~42% churn on month-to-month contracts and high attrition under 12 months tenure to guide retention incentives.',
         language: 'Python · Pandas · Seaborn · Matplotlib · EDA'
     },
@@ -27,8 +29,19 @@ const analyticsProjects = [
         name: 'Residential Market & Pricing Analysis',
         html_url: 'https://github.com/SubashSK777/House-Price-Prediction',
         app_url: 'https://house-price-prediction-subashsk777.streamlit.app/',
+        cta_label: 'LIVE DASHBOARD',
         description: 'Executed missing-value imputation, distribution diagnostics, correlation analysis, and derived valuation metrics (TotalSF, HouseAge, TotalBaths) across 1,460 property sales and 79 variables to quantify primary pricing drivers.',
         language: 'Python · Pandas · NumPy · Matplotlib · Seaborn'
+    },
+    {
+        id: 3,
+        category: 'Desktop Utility & Productivity',
+        name: 'Pomo Pomo — Focus, Perfected.',
+        html_url: 'https://github.com/SubashSK777/Pomo-Pomo',
+        app_url: 'https://pomo-pomo-app.vercel.app',
+        cta_label: 'VISIT WEBSITE',
+        description: 'An unobtrusive desktop focus timer crafted for deep work, daily clarity, and effortless cloud continuity. Pairs Pomodoro sprints and open-ended Flow tracking with living streak heatmaps and automated Google Drive sync.',
+        language: 'Electron · JavaScript · Node.js · Windows'
     }
 ];
 
@@ -82,7 +95,7 @@ const Projects = () => {
                                             onMouseEnter={(e) => { e.currentTarget.style.background = '#fff'; e.currentTarget.style.color = '#000'; }}
                                             onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.color = '#fff'; }}
                                         >
-                                            LIVE DASHBOARD
+                                            {repo.cta_label || 'LIVE DASHBOARD'}
                                         </a>
                                     )}
                                 </div>
