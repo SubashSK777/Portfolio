@@ -32,16 +32,6 @@ const analyticsProjects = [
         cta_label: 'LIVE DASHBOARD',
         description: 'Executed missing-value imputation, distribution diagnostics, correlation analysis, and derived valuation metrics (TotalSF, HouseAge, TotalBaths) across 1,460 property sales and 79 variables to quantify primary pricing drivers.',
         language: 'Python · Pandas · NumPy · Matplotlib · Seaborn'
-    },
-    {
-        id: 3,
-        category: 'Desktop Utility & Productivity',
-        name: 'Pomo Pomo — Focus, Perfected.',
-        html_url: 'https://github.com/SubashSK777/Pomo-Pomo',
-        app_url: 'https://pomo-pomo-app.vercel.app',
-        cta_label: 'VISIT WEBSITE',
-        description: 'An unobtrusive desktop focus timer crafted for deep work, daily clarity, and effortless cloud continuity. Pairs Pomodoro sprints and open-ended Flow tracking with living streak heatmaps and automated Google Drive sync.',
-        language: 'Electron · JavaScript · Node.js · Windows'
     }
 ];
 
