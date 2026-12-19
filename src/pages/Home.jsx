@@ -49,9 +49,7 @@ const Home = () => {
           <Link to="/projects" className="minimal-button">
             Projects
           </Link>
-          <a href="https://pomo-pomo-app.vercel.app" target="_blank" rel="noreferrer" className="minimal-button">
-            Pomo Pomo
-          </a>
+
         </motion.div>
       </div>
     </PageTransition>
